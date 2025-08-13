@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Programmieren mit Python – Q1 (LK)</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div id="root"></div>
+    <script>
+      const chapters = [{"id": "kap1", "title": "1 · Einführung", "objectives": ["Python-Philosophie", "Erstes Programm", "Interpreter vs. Compiler"], "theory": ["Python ist interpretierend.", "Einrückungen sind semantisch.", "Hello World – Ein-/Ausgabe."], "example": "print(\"Hello World\")", "starter": "print(\"Hallo Q1!\")", "tasks": ["Installiere Python & IDE.", "Hello World schreiben.", "Ausgabe anpassen."], "pdf": ["files/Kapitel1_Aufgaben.pdf", "files/Kapitel1_Loesungen.pdf"]}, {"id": "kap2", "title": "2 · Grundlagen", "objectives": ["Einrückung", "Bezeichner/Keywords", "Module"], "theory": ["Einrückung (4 Spaces).", "Keywords reserviert.", "Imports schaffen Namensräume."], "example": "if 2 < 5:\n    print(\"Block korrekt eingerückt\")", "starter": "zahl=7\nif zahl%2: print(\"ungerade\")", "tasks": ["Code einrücken.", "Keywords/Built-ins markieren.", "Mini‑Modul importieren."], "pdf": ["files/Kapitel2_Aufgaben.pdf", "files/Kapitel2_Loesungen.pdf"]}, {"id": "kap3", "title": "3 · Elementare Sprachbestandteile", "objectives": ["Typen", "Konvertierung", "Operatoren"], "theory": ["int/float/complex/bool/str", "Operatoren + - * / // % **", "input()/print()"], "example": "a=int(input(\"A: \"))\nb=int(input(\"B: \"))\nprint(a+b)", "starter": "x=10; y=3; print(x//y, x%y, x**y)", "tasks": [], "pdf": ["files/Kapitel3_Aufgaben.pdf", "files/Kapitel3_Loesungen.pdf"]}, {"id": "kap4", "title": "4 · Anweisungsfolgen & Funktionen", "objectives": ["def/return", "Tests", "Rekursion"], "theory": ["def name(param)", "Docstrings", "Rekursion mit Abbruch"], "example": "def summe(a,b): return a+b\nprint(summe(2,3))", "starter": "def area_rect(w,h): return w*h\nprint(area_rect(3,4))", "tasks": [], "pdf": ["files/Kapitel4_Aufgaben.pdf", "files/Kapitel4_Loesungen.pdf"]}, {"id": "kap5", "title": "5 · Kontrollstrukturen", "objectives": ["if/else", "while/for"], "theory": ["kopfgesteuert", "break/continue"], "example": "for i in range(5):\n    if i==3: continue\n    print(i)", "starter": "n=10\nprint(sum(range(1,n+1)))", "tasks": [], "pdf": ["files/Kapitel5_Aufgaben.pdf", "files/Kapitel5_Loesungen.pdf"]}, {"id": "kap6", "title": "6 · Listen, Zufallszahlen & Dictionary", "objectives": ["Listen", "random", "Dicts"], "theory": ["Comprehension", "randint/choice/sample", "get/keys/items"], "example": "import random\nprint([random.randint(1,6) for _ in range(10)])", "starter": "tel={\"Anna\":\"0123\"}\nprint(tel.get(\"Anna\"))", "tasks": [], "pdf": ["files/Kapitel6_Aufgaben.pdf", "files/Kapitel6_Loesungen.pdf"]}, {"id": "kap7", "title": "7 · Objektorientierung", "objectives": ["Klassen", "Vererbung"], "theory": ["class __init__", "Überschreiben, super()"], "example": "class Konto:\n    def __init__(self,n,s=0): self.n=n; self.s=s\n    def einzahlen(self,b): self.s+=b\nk=Konto(\"Max\",100); k.einzahlen(50); print(k.s)", "starter": "class Tier:\n    def spricht(self): return \"...\"\nclass Hund(Tier):\n    def spricht(self): return \"Wuff\"\nprint(Hund().spricht())", "tasks": [], "pdf": ["files/Kapitel7_Aufgaben.pdf", "files/Kapitel7_Loesungen.pdf"]}, {"id": "kap8", "title": "8 · GUI mit Tkinter", "objectives": ["Tkinter-Grundgerüst"], "theory": ["Tk(), Widgets, mainloop()"], "example": "# Tkinter im Browser nicht lauffähig", "starter": "# lokal testen", "tasks": [], "pdf": ["files/Kapitel8_Aufgaben.pdf", "files/Kapitel8_Loesungen.pdf"]}, {"id": "kap9", "title": "9 · Exception-Handling", "objectives": ["Fehler behandeln"], "theory": ["try/except/finally", "raise"], "example": "try:\n    x=int(\"12a\")\nexcept ValueError:\n    print(\"Fehler\")", "starter": "def parse_int(s):\n    try: return int(s)\n    except ValueError: return None\nprint(parse_int(\"10\"), parse_int(\"x\"))", "tasks": [], "pdf": ["files/Kapitel9_Aufgaben.pdf", "files/Kapitel9_Loesungen.pdf"]}, {"id": "kap10", "title": "10 · Arbeiten mit Strings", "objectives": ["Strings"], "theory": ["Index/Slice", "find/replace", "split/join"], "example": "s=\"Hallo Welt\"\nprint(len(s), s[:5], s.find(\"Welt\"))", "starter": "def count_vowels(s):\n    return sum(ch.lower() in \"aeiou\" for ch in s)\nprint(count_vowels(\"Gymnasium\"))", "tasks": [], "pdf": ["files/Kapitel10_Aufgaben.pdf", "files/Kapitel10_Loesungen.pdf"]}, {"id": "kap11", "title": "11 · Dateiarbeit", "objectives": ["Dateien"], "theory": ["open/read/write", "with"], "example": "# Datei I/O im Browser nicht möglich", "starter": "# lokal testen", "tasks": [], "pdf": ["files/Kapitel11_Aufgaben.pdf", "files/Kapitel11_Loesungen.pdf"]}, {"id": "kap12", "title": "12 · Arbeit mit Datenbanken (SQLite)", "objectives": ["SQLite"], "theory": ["connect/cursor/execute", "Parameter (?)", "CRUD"], "example": "# sqlite3 in Pyodide ggf. nicht verfügbar", "starter": "# lokal testen", "tasks": [], "pdf": ["files/Kapitel12_Aufgaben.pdf", "files/Kapitel12_Loesungen.pdf"]}];
+    </script>
+    <script>
+      let pyodideReadyPromise=null;
+      async function ensurePyodide(){
+        if(!pyodideReadyPromise) pyodideReadyPromise = loadPyodide();
+        return await pyodideReadyPromise;
+      }
+      async function runPython(code){
+        const py = await ensurePyodide();
+        try{ const out = await py.runPythonAsync(code); return String(out ?? ""); }
+        catch(e){ return "Fehler: " + e; }
+      }
+    </script>
+    <script>
+      const e = React.createElement;
+      const {useState, useMemo} = React;
+      const Chip = (p)=>e('span',{className:'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium'},p.children);
+      const Card = (p)=>e('div',{className:'rounded-2xl border shadow-sm bg-white dark:bg-zinc-900'},p.children);
+      const CardBody = (p)=>e('div',{className:'p-4 md:p-6'},p.children);
+
+      function Runner({initial}){
+        const [code,setCode]=useState(initial||''); const [out,setOut]=useState(''); const [busy,setBusy]=useState(false);
+        async function exec(){ setBusy(true); setOut('Läuft...'); const res = await runPython(code); setOut(res); setBusy(false); }
+        return e('div',null,
+          e('textarea',{value:code,onChange:(ev)=>setCode(ev.target.value),rows:8,className:'w-full rounded-xl border bg-white p-3 font-mono text-sm dark:bg-zinc-900'}),
+          e('div',{className:'mt-2 flex items-center gap-2'},
+            e('button',{className:'rounded-xl px-3 py-2 text-sm bg-black text-white hover:bg-zinc-800',onClick:exec,disabled:busy},busy?'Ausführen…':'Ausführen'),
+            e('button',{className:'rounded-xl px-3 py-2 text-sm bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700',onClick:()=>setCode('')},'Leeren')
+          ),
+          e('pre',{className:'mt-2 overflow-auto rounded-xl border bg-zinc-50 p-3 text-sm dark:bg-zinc-900'}, out||'Ausgabe erscheint hier...')
+        );
+      }
+
+      function Chapter({c}){
+        return e(Card,null,e(CardBody,null,
+          e('h2',{className:'mb-1 text-2xl font-bold'},c.title),
+          e('div',{className:'mb-3 flex flex-wrap gap-2'}, e(Chip,null,'90 Minuten'), ...(c.objectives||[]).map((o,i)=>e(Chip,{key:i},o))),
+          e('section',null, e('h3',{className:'mb-2 text-lg font-semibold'},'Theorie'),
+            e('ul',{className:'list-inside list-disc space-y-1'}, ...(c.theory||[]).map((t,i)=>e('li',{key:i},t)))
+          ),
+          c.example ? e('section',null, e('h3',{className:'mb-2 mt-4 text-lg font-semibold'},'Beispiel'),
+            e('pre',{className:'overflow-auto rounded-xl border bg-zinc-50 p-3 text-sm dark:bg-zinc-900'}, c.example)
+          ):null,
+          e('section',null, e('h3',{className:'mb-2 mt-4 text-lg font-semibold'},'Probier es aus'), e(Runner,{initial:c.starter||'# Dein Code'})),
+          (c.tasks && c.tasks.length) ? e('section',null, e('h3',{className:'mb-2 mt-4 text-lg font-semibold'},'Aufgaben'),
+            e('ol',{className:'list-inside list-decimal space-y-1'}, ...(c.tasks||[]).map((t,i)=>e('li',{key:i},t)))
+          ) : null,
+          e('section',null, e('h3',{className:'mb-2 mt-6 text-lg font-semibold'},'Materialien & Downloads'),
+            e('ul',{className:'list-inside list-disc space-y-1'},
+              c.pdf && c.pdf[0] ? e('li',null,e('a',{className:'underline',href:c.pdf[0],target:'_blank'},'Aufgaben (PDF)')):null,
+              c.pdf && c.pdf[1] ? e('li',null,e('a',{className:'underline',href:c.pdf[1],target:'_blank'},'Lösungen (PDF)')):null
+            )
+          )
+        ));
+      }
+
+      function App(){
+        const [active,setActive]=useState(chapters[0].id);
+        const list = useMemo(()=>chapters,[]);
+        const current = list.find(x=>x.id===active)||list[0];
+        return e('div',{className:'mx-auto max-w-6xl p-4'},
+          e('header',{className:'mb-4 flex items-center justify-between'},
+            e('h1',{className:'text-xl font-semibold'},'Programmieren mit Python – Q1 (LK)'),
+            e('div',{className:'text-sm text-zinc-600'},'Python im Browser via Pyodide')
+          ),
+          e('div',{className:'grid gap-4 md:grid-cols-[280px,1fr]'},
+            e('nav',{className:'space-y-2'}, ...list.map(ch=>e('button',{key:ch.id,onClick:()=>setActive(ch.id),className:'w-full rounded-xl border px-3 py-2 text-left '+(ch.id===active?'bg-zinc-100 dark:bg-zinc-800':'')}, ch.title))),
+            e('main',null, e(Chapter,{c:current}))
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+    </script>
+  </body>
+</html>
